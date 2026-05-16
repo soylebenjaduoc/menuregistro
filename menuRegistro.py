@@ -46,20 +46,25 @@ Elija una de las opciones anteriores -> """))
                             print ("ERROR: Debe ingresar un número")
                     elif opsub == 2 :
                         intentocorreo = input ("Ingrese el correo electrónico al que desea escribir: ")
-                        if "@" in intentocorreo : 
-                            print ("Correo válido")
-                            correo = intentocorreo 
-                            mensaje = input ("Escriba el mensaje que desea mandar:" \
-                             "")
-                        else:
-                            print ("Correo inválido!")
+                        arroba = False
+                        while arroba == False :
+                            for caracter in intentocorreo :
+                                if caracter == "@":
+                                    arroba = True
+                            if arroba == True :
+                                correo = intentocorreo 
+                                mensaje = input ("Escriba el mensaje que desea mandar: ")
+                            else:
+                                print ("Correo inválido")
                     elif opsub == 3 :
                         print ("Cerrando sesión...")
                         break
+                    else:
+                        print ("Debe ingresar una opción válida! (1 al 3)")
 
 
 
-    if opmenu == 2 :
+    elif opmenu == 2 :
         try:
             if usuario1 == None:
                 usuario1 = input("Elija su nombre de usuario: ")
@@ -75,7 +80,7 @@ Elija una de las opciones anteriores -> """))
         except ValueError:
             print ("Error: Debe ingresar un número")
 
-    if opmenu == 3 :
+    elif opmenu == 3 :
         print ("Terminando programa....")
         break
 
